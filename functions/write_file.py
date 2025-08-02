@@ -1,5 +1,4 @@
 import os
-from os.path import exists
 
 
 def write_file(working_directory, file_path, content):
