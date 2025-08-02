@@ -20,4 +20,4 @@ def get_files_info(working_directory, directory="."):
 
         return "\n".join(files)
     except Exception as e:
-        return f"Error listing files: {e}"
+        return f"Error reading file: {e}"
