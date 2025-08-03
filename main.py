@@ -5,6 +5,7 @@ from google import genai
 from google.genai import types
 
 from config import MODEL_NAME, SYSTEM_PROMPT
+from functions.call_function import call_function
 from functions.get_files_info import schema_get_files_info
 from functions.get_file_content import schema_get_file_content
 from functions.run_python_file import schema_run_python_file
@@ -47,7 +48,14 @@ def main():
         print("Response tokens:", {res.usage_metadata.candidates_token_count})
     if res.function_calls:
         for function_call in res.function_calls:
-            print(f"Calling function: {function_call.name}({function_call.args})")
+            function_call_result = call_function(function_call, verbose=verbose)
+            if (
+                not function_call_result.parts
+                or not function_call_result.parts[0].function_response.response
+            ):
+                raise Exception(f"Error when calling {function_call.name}")
+            if verbose:
+                print(f"-> {function_call_result.parts[0].function_response.response}")
     else:
         print(res.text)
 
